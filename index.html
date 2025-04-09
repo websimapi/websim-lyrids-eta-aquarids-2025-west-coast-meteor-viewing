@@ -1103,27 +1103,25 @@
             const calendarDays = document.querySelectorAll('.calendar-day');
             const calendarInfo = document.getElementById('calendar-info');
             
-            if (calendarInfo && calendarDays.length > 0) {
-                calendarDays.forEach(day => {
-                    day.addEventListener('mouseenter', () => {
-                        const info = day.getAttribute('data-info');
-                        if (info) {
-                            calendarInfo.innerHTML = `<p><strong>April ${day.textContent.trim()}, 2025:</strong> ${info}</p>`;
-                        } else {
-                            calendarInfo.innerHTML = '<p>No meteor shower activity on this date.</p>';
-                        }
-                    });
-                    
-                    day.addEventListener('click', () => {
-                        const info = day.getAttribute('data-info');
-                        if (info) {
-                            calendarInfo.innerHTML = `<p><strong>April ${day.textContent.trim()}, 2025:</strong> ${info}</p>`;
-                        } else {
-                            calendarInfo.innerHTML = '<p>No meteor shower activity on this date.</p>';
-                        }
-                    });
+            calendarDays.forEach(day => {
+                day.addEventListener('mouseenter', () => {
+                    const info = day.getAttribute('data-info');
+                    if (info) {
+                        calendarInfo.innerHTML = `<p><strong>April ${day.textContent.trim()}, 2025:</strong> ${info}</p>`;
+                    } else {
+                        calendarInfo.innerHTML = '<p>No meteor shower activity on this date.</p>';
+                    }
                 });
-            }
+                
+                day.addEventListener('click', () => {
+                    const info = day.getAttribute('data-info');
+                    if (info) {
+                        calendarInfo.innerHTML = `<p><strong>April ${day.textContent.trim()}, 2025:</strong> ${info}</p>`;
+                    } else {
+                        calendarInfo.innerHTML = '<p>No meteor shower activity on this date.</p>';
+                    }
+                });
+            });
             
             // FAQ interactivity
             const faqQuestions = document.querySelectorAll('.faq-question');
